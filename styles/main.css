@@ -1,0 +1,175 @@
+body {
+    background-color: #EDEDED;
+}
+
+header.hero-header{
+    margin: 0;
+    padding: 0;
+}
+.hero {
+    position: relative;
+    min-height: 650px;
+    background: url("../images/hero-header-img.jpg") center/cover no-repeat;
+    overflow: hidden;
+}
+.hero-title {
+    font-family: "Anton", sans-serif;
+    font-size: 2.75rem;
+    color: #FFD15B;
+}
+.hero-content{
+    position: relative; z-index: 1;
+}
+
+.brand-overlay{
+    position:absolute; z-index: 2;
+    top: .75rem; left: .75rem;
+    display: inline-flex; align-items: center; gap:.5rem;
+    padding: .35rem .6rem;
+    color: #fff; text-decoration: none;
+    font-weight: 900; letter-spacing: .06em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+    border-radius: .75rem;
+    backdrop-filter: blur(2px);
+}
+.brand-dot{
+    width: .55rem; height: .55rem;
+    border-radius: 50%;
+    background: #ffc107;
+    box-shadow: 0 0 0 2px rgba(0,0,0,.25) inset;
+}
+
+.hero h1{
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    line-height: 1.15;
+}
+
+.search-wrap .input-group {
+    width: 75%;
+    margin: 0 auto;
+}
+
+.recipe-card .badge-time{ position:absolute; top:.75rem; right:.75rem; }
+.recipe-card img{ height:210px; object-fit:cover; }
+.recipe-card .ingredients{
+    font-size:.85rem; columns:2; column-gap:1.25rem;
+    list-style:none; padding-left:0; margin-bottom:.25rem;
+}
+
+.recipe-image-block {
+    width: 100%;
+    height: 160px;
+    background: #fff;
+    border-top-left-radius: 1.25rem;
+    border-top-right-radius: 1.25rem;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkerboard {
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+            90deg, #000 0 33%, #fff 33% 66%, #000 66% 100%
+    ),
+    repeating-linear-gradient(
+            180deg, #000 0 33%, #fff 33% 66%, #000 66% 100%
+    );
+    background-blend-mode: difference;
+    min-height: 160px;
+}
+
+.badge-time {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border-radius: 1rem;
+    font-size: .95rem;
+    padding: 0.3em 1.1em;
+    background-color:#FFD15B;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.section-label {
+    letter-spacing: .05em;
+}
+
+.ingredients {
+    font-size: .98rem;
+    columns: 2;
+    column-gap: 2rem;
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: .5rem;
+}
+
+.ingredients li {
+    margin-bottom: .2em;
+}
+
+.ingredients .muted {
+    color: #868e96;
+}
+
+.input-group {
+    width: auto;
+}
+
+.input-group-sm .bi-search {
+    pointer-events: none;
+    z-index: 10;
+}
+
+.list-group-item.active {
+    background-color: #FFD15B;
+    color: #7A7A7A;
+}
+
+.list-group-item {
+    color: #7A7A7A;
+    border: none;
+}
+
+.dropdown-menu {
+    min-width: 195px;
+    max-height: 315px;
+}
+
+.list-group-flush {
+    max-height: 250px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+#activeTags .text-bg-secondary {
+    background-color: #FFD15B !important;
+    color: #7A7A7A !important;
+    height: 53px;
+    width: 141px;
+    justify-content: space-between;
+    padding:15px;
+}
+
+.small-close-btn {
+    width: 16px;
+    height: 16px;
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
