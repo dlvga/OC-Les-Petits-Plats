@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr" data-bs-theme="light">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Les Petits Plats</title>
     <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 
@@ -17,7 +17,7 @@
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
     />
-    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/main.css"/>
 </head>
 
 <body>
@@ -25,9 +25,9 @@
 <header class="hero-header mb-3">
     <section class="hero d-flex align-items-center justify-content-center text-center text-white">
         <!-- LOGO OVERLAY -->
+        <!-- LOGO OVERLAY -->
         <a href="#" class="brand-overlay">
-            <span class="brand-text">Les Petits Plats</span>
-            <span class="brand-dot" aria-hidden="true"></span>
+            <img src="images/logo.png" alt="Les Petits Plats" class="brand-logo">
         </a>
 
         <!-- Contenu du hero -->
@@ -37,62 +37,94 @@
                 du quotidien, simples et délicieuses
             </h1>
             <div class="mx-auto search-wrap">
-                <div class="input-group input-group-lg shadow-sm">
-            <span class="input-group-text bg-white border-end-0">
-              <i class="bi bi-search"></i>
-            </span>
-                    <input id="searchInput" type="search" class="form-control border-start-0"
+                <div class="search-container position-relative">
+                    <input id="searchInput" type="search" class="form-control"
                            placeholder="Rechercher une recette, un ingrédient, …" />
-                    <button id="clearBtn" class="btn btn-outline-secondary" type="button" title="Effacer">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
+                    <div class="search-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 </header>
 
+
 <main class="container pb-5">
     <!-- Filtres + Compteur -->
-    <section class="d-flex flex-wrap gap-5 align-items-center mb-3">
-        <div class="dropdown">
-            <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                Ingrédients
-            </button>
-            <div id="dd-ingredients" class="dropdown-menu">
-                <div class="input-group input-group-sm m-2">
-                    <input type="text" class="form-control pe-5"  data-filter="ingredients">
-                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"></i>
+    <section class="d-flex align-items-center gap-3 mb-3">
+        <h2 class="visually-hidden">Filtres de recherche</h2>
+        <!-- Dropdown Ingrédients -->
+        <aside class="custom-dropdown" data-type="ingredients">
+            <header class="dropdown-header" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown-title">Ingrédients</span>
+                <i class="bi bi-chevron-down"></i>
+            </header>
+            <section class="dropdown-body d-none" aria-label="Filtrer les ingrédients">
+                <div class="input-group input-group-sm position-relative">
+                    <input type="text" class="form-control pe-5" placeholder="Rechercher"
+                           aria-label="Rechercher un ingrédient" data-filter="ingredients">
+                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"
+                       style="pointer-events: none;"></i>
+                    <button type="button"
+                            class="btn btn-link p-0 position-absolute top-50 end-0 translate-middle-y me-5 d-none"
+                            tabindex="-1" aria-label="Effacer">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
-                <div class="list-group list-group-flush" data-list="ingredients"></div>
-            </div>
-        </div>
+                <ul class="list-group list-group-flush" role="listbox" data-list="ingredients">
+                    <!-- JS : injecter ici les items -->
+                </ul>
+            </section>
+        </aside>
 
-        <div class="dropdown">
-            <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                Appareils
-            </button>
-            <div id="dd-appliances" class="dropdown-menu">
-                <div class="input-group input-group-sm m-2">
-                    <input type="text" class="form-control pe-5" data-filter="appliances">
-                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"></i>
+        <!-- Dropdown Appareils -->
+        <aside class="custom-dropdown" data-type="appliances">
+            <header class="dropdown-header" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown-title">Appareils</span>
+                <i class="bi bi-chevron-down"></i>
+            </header>
+            <section class="dropdown-body d-none" aria-label="Filtrer les appareils">
+                <div class="input-group input-group-sm position-relative">
+                    <input type="text" class="form-control pe-5" placeholder="Rechercher"
+                           aria-label="Rechercher un appareil" data-filter="appliances">
+                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"
+                       style="pointer-events: none;"></i>
+                    <button type="button"
+                            class="btn btn-link p-0 position-absolute top-50 end-0 translate-middle-y me-5 d-none"
+                            tabindex="-1" aria-label="Effacer">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
-                <div class="list-group list-group-flush" data-list="appliances"></div>
-            </div>
-        </div>
+                <ul class="list-group list-group-flush" role="listbox" data-list="appliances">
+                    <!-- JS : injecter ici les items -->
+                </ul>
+            </section>
+        </aside>
 
-        <div class="dropdown">
-            <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                Ustensiles
-            </button>
-            <div id="dd-ustensils" class="dropdown-menu">
-                <div class="input-group input-group-sm m-2">
-                    <input type="text" class="form-control pe-5" data-filter="ustensils">
-                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"></i>
+        <!-- Dropdown Ustensiles -->
+        <aside class="custom-dropdown" data-type="ustensils">
+            <header class="dropdown-header" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown-title">Ustensiles</span>
+                <i class="bi bi-chevron-down"></i>
+            </header>
+            <section class="dropdown-body d-none" aria-label="Filtrer les ustensiles">
+                <div class="input-group input-group-sm position-relative">
+                    <input type="text" class="form-control pe-5" placeholder="Rechercher"
+                           aria-label="Rechercher un ustensile" data-filter="ustensils">
+                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"
+                       style="pointer-events: none;"></i>
+                    <button type="button"
+                            class="btn btn-link p-0 position-absolute top-50 end-0 translate-middle-y me-5 d-none"
+                            tabindex="-1" aria-label="Effacer">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
-                <div class="list-group list-group-flush" data-list="ustensils"></div>
-            </div>
-        </div>
+                <ul class="list-group list-group-flush" role="listbox" data-list="ustensils">
+                    <!-- JS : injecter ici les items -->
+                </ul>
+            </section>
+        </aside>
 
         <div class="ms-auto text-end">
             <div class="small text-secondary">Total</div>
@@ -101,10 +133,14 @@
     </section>
 
     <!-- Tags actifs -->
-    <section id="activeTags" class="d-flex flex-wrap gap-2 mb-3"></section>
+    <section id="activeTags" class="d-flex flex-wrap gap-2 mb-3">
+        <h2 class="visually-hidden">Tags actifs</h2>
+    </section>
 
     <!-- Grille -->
-    <section id="recipesGrid" class="row g-4"></section>
+    <section id="recipesGrid" class="row g-4">
+        <h2 class="visually-hidden" data-grid-heading>Résultats des recettes</h2>
+    </section>
 </main>
 
 <!-- Données & App -->

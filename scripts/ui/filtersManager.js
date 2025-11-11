@@ -1,53 +1,66 @@
 import {
-    getAppliancesList,
+    getAppliancesList, getCurrentSearchTerm,
     getIngredientsList,
     getUstensilsList,
+    setCurrentSearchTerm,
     setRecipesList,
     tagsSelected
 } from "../utils/globalStates.js";
-import {filterRecipes, searchRecipesWithFilter} from "../services/recipesFilterService.js";
+import {filterRecipesByTags, searchRecipesWithFilter} from "../services/recipesFilterService.js";
 import {displayRecipes} from "./displayRecipes.js";
-import {currentSearchTerm, getAllRecipes, recipesGrid} from "../index.js";
+import {recipesGrid} from "../index.js";
+import {getData} from "../services/dataService.js";
 
+// ============================================
+// DOM ELEMENTS
+// ============================================
+
+const globalInputSearch = document.querySelector('#searchInput');
 const tagsContainer = document.querySelector('#activeTags');
 
 const filtersInputs = {
-    ingredients: document.querySelector('input[data-filter="ingredients"]'),
-    appliances:  document.querySelector('input[data-filter="appliances"]'),
-    ustensils:   document.querySelector('input[data-filter="ustensils"]'),
+    ingredients: document.querySelector('[data-filter="ingredients"]'),
+    appliances:  document.querySelector('[data-filter="appliances"]'),
+    ustensils:   document.querySelector('[data-filter="ustensils"]'),
 };
 
 const filtersDropdowns = {
-    ingredients: document.querySelector('div[data-list="ingredients"]'),
-    appliances:  document.querySelector('div[data-list="appliances"]'),
-    ustensils:   document.querySelector('div[data-list="ustensils"]'),
+    ingredients: document.querySelector('[data-list="ingredients"]'),
+    appliances:  document.querySelector('[data-list="appliances"]'),
+    ustensils:   document.querySelector('[data-list="ustensils"]'),
+};
+
+// ============================================
+// CORE FUNCTIONS - FILTERING & DISPLAY
+// ============================================
+
+/**
+ * Apply all active filters and display the filtered recipes
+ */
+export async function applyAllFiltersAndDisplayRecipes(searchTerm = '', selectedTags = tagsSelected) {
+    let recipes = await getData();
+
+    if (searchTerm && searchTerm.length > 2) {
+        recipes = searchRecipesWithFilter(searchTerm, recipes);
+    }
+
+    recipes = filterRecipesByTags(recipes, selectedTags);
+
+    setRecipesList(recipes);
+    displayRecipes(recipes, recipesGrid, searchTerm);
+    return recipes;
 }
 
-function attachFilterInputListeners() {
-    Object.entries(filtersInputs).forEach(([filterType, filterValue]) => {
-        filterValue.addEventListener("input", (event) => {
-            const inputValue = event.target.value.toLowerCase();
-            const dropdown = filtersDropdowns[filterType];
-            const options = dropdown.querySelectorAll(".filterOption");
+// ============================================
+// RENDERING FUNCTIONS - DROPDOWNS & TAGS
+// ============================================
 
-            options.forEach(option => {
-                const optionText = option.textContent.toLowerCase();
-                if (optionText.includes(inputValue)) {
-                    option.style.display = "block";
-                } else {
-                    option.style.setProperty("display", "none", "important");
-                }
-            });
-        });
-    })
-}
-
-
+/**
+ * Render filter options for a specific dropdown
+ */
 function renderFiltersOptions(dropDownContainer, filterType) {
-    // Clear existing options
     dropDownContainer.innerHTML = '';
 
-    // Get the list of unique items for the filter type
     let itemsList = [];
     switch (filterType) {
         case 'ingredients':
@@ -63,44 +76,37 @@ function renderFiltersOptions(dropDownContainer, filterType) {
             throw new Error(`Unknown filter type: ${filterType}`);
     }
 
-    // Create and append options to the dropdown
+    const htmlFragments = [];
+
     itemsList.sort().forEach(item => {
         const isSelected = tagsSelected[filterType].has(item);
-        const activeClass = isSelected ? 'active' : '';
-        const disabledAttr = isSelected ? 'disabled' : '';
+        const selectedClass = isSelected ? 'selected' : '';
 
-        const tagButton = `<button type="button"
-        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center filterOption ${activeClass}"
-        data-filter-value="${item}"${disabledAttr}>
-        <span>${item}</span>
-        </button>`;
+        const tagItem = `<li class="list-group-item filterOption ${selectedClass}"
+        role="option"
+        tabindex="0"
+        data-filter-value="${item}">
+        ${item}
+    </li>`;
 
-        dropDownContainer.innerHTML += tagButton;
-
+        htmlFragments.push(tagItem);
     });
+
+    dropDownContainer.innerHTML = htmlFragments.join('');
 }
 
-export function renderAllFiltersOptions() {
+/**
+ * Render all filter dropdowns options
+ */
+export function renderAllFiltersDropdownsOptions() {
     renderFiltersOptions(filtersDropdowns.ingredients, 'ingredients');
     renderFiltersOptions(filtersDropdowns.appliances, 'appliances');
     renderFiltersOptions(filtersDropdowns.ustensils, 'ustensils');
 }
 
-export function filterAllRecipes(searchTerm = '', selectedTags = tagsSelected) {
-    let recipes = getAllRecipes();
-
-    if (searchTerm && searchTerm.length > 2) {
-        recipes = searchRecipesWithFilter(searchTerm, recipes);
-    }
-
-    recipes = filterRecipes(recipes, selectedTags);
-
-    setRecipesList(recipes);
-    displayRecipes(recipes, recipesGrid);
-    return recipes;
-}
-
-
+/**
+ * Render a single filter tag
+ */
 function renderFilterTag(filterType, filterValue) {
     if (!tagsSelected[filterType].has(filterValue)) {
         tagsContainer.innerHTML += `<span class="badge text-bg-secondary d-inline-flex align-items-center gap-2" data-tag="${filterType}" data-value="${encodeURIComponent(filterValue)}">
@@ -110,54 +116,183 @@ function renderFilterTag(filterType, filterValue) {
     }
 }
 
-function attachTagsRemovalListener() {
-    tagsContainer.addEventListener('click', (e) => {
-        if (e.target.closest('[data-action="remove-tag"]')) {
-            const button = e.target.closest('[data-action="remove-tag"]');
-            const tagFilterType = button.dataset.filterType;
-            const tagFilterValue = decodeURIComponent(button.dataset.filterValue);
+// ============================================
+// EVENT LISTENERS - GLOBAL SEARCH
+// ============================================
 
-            // Supprimer le tag de la sélection
-            tagsSelected[tagFilterType].delete(tagFilterValue);
-
-            // Supprimer l'élément du DOM
-            button.closest('.badge').remove();
-
-            // Réappliquer les filtres et mettre à jour les options
-            filterAllRecipes(currentSearchTerm);
-            renderAllFiltersOptions();
-        }
+/**
+ * Attach listener to global search input
+ */
+function attachGlobalSearchFilterListener() {
+    globalInputSearch.addEventListener('input', async (e) => {
+        setCurrentSearchTerm(e.target.value);
+        await applyAllFiltersAndDisplayRecipes(getCurrentSearchTerm());
+        renderAllFiltersDropdownsOptions();
     });
 }
 
-function attachFiltersOptionsListeners() {
-    Object.entries(filtersDropdowns).forEach(([filterType, dropdown]) => {
-        dropdown.addEventListener("click", (e) => {
-            if (e.target.closest('.filterOption')) {
-                const button = e.target.closest('.filterOption');
-                const filterValue = button.querySelector('span').textContent;
+// ============================================
+// EVENT LISTENERS - DROPDOWNS BEHAVIOR
+// ============================================
 
-                renderFilterTag(filterType, filterValue);
-                console.log(`Filtre sélectionné: ${filterValue} dans la catégorie: ${filterType}`);
-                tagsSelected[filterType].add(filterValue);
-                console.log('Tags sélectionnés:', tagsSelected);
-                filterAllRecipes();
-                renderAllFiltersOptions();
-                // Récupérer la nouvelle référence du bouton après le rendu
-                const buttonToChange = dropdown.querySelector(`[data-filter-value="${filterValue}"]`);
-                if (buttonToChange) {
-                    // Ajouter la classe active
-                    buttonToChange.classList.add('active');
-                    buttonToChange.disabled = true;
+/**
+ * Attach listeners to dropdown toggle (open/close)
+ */
+function attachDropdownsToggleListeners() {
+    document.querySelectorAll(".custom-dropdown").forEach((dropdown) => {
+        const header = dropdown.querySelector(".dropdown-header");
+        const body = dropdown.querySelector(".dropdown-body");
+
+        // Toggle dropdown
+        header.addEventListener("click", () => {
+            const expanded = header.getAttribute("aria-expanded") === "true";
+
+            // Close other dropdowns
+            document.querySelectorAll(".custom-dropdown").forEach((otherDropdown) => {
+                if (otherDropdown !== dropdown) {
+                    const otherHeader = otherDropdown.querySelector(".dropdown-header");
+                    const otherBody = otherDropdown.querySelector(".dropdown-body");
+                    otherHeader.setAttribute("aria-expanded", "false");
+                    otherBody.classList.add("d-none");
                 }
+            });
+
+            // Toggle current dropdown
+            header.setAttribute("aria-expanded", !expanded);
+            body.classList.toggle("d-none");
+        });
+
+        // Close dropdown on outside click
+        document.addEventListener("click", (e) => {
+            if (!dropdown.contains(e.target)) {
+                header.setAttribute("aria-expanded", "false");
+                body.classList.add("d-none");
             }
         });
     });
 }
 
-export function initFiltersManager() {
-    renderAllFiltersOptions();
-    attachFiltersOptionsListeners();
+// ============================================
+// EVENT LISTENERS - FILTER INPUTS (SEARCH WITHIN DROPDOWNS)
+// ============================================
+
+/**
+ * Attach listeners to filter inputs inside dropdowns
+ */
+function attachFilterInputListeners() {
+    Object.entries(filtersInputs).forEach(([filterType, filterInput]) => {
+        const clearBtn = filterInput.closest('.input-group').querySelector('[aria-label="Effacer"]');
+
+        // Filter options as user types
+        filterInput.addEventListener("input", (event) => {
+            const inputValue = event.target.value.toLowerCase();
+            const dropdown = filtersDropdowns[filterType];
+            const options = dropdown.querySelectorAll(".filterOption");
+
+            // Show/hide clear button
+            clearBtn.classList.toggle("d-none", !inputValue.length);
+
+            // Filter options
+            options.forEach(option => {
+                const optionText = option.textContent.toLowerCase();
+                if (optionText.includes(inputValue)) {
+                    option.style.display = "";
+                } else {
+                    option.style.display = "none";
+                }
+            });
+        });
+
+        // Clear button functionality
+        clearBtn.addEventListener("click", () => {
+            filterInput.value = "";
+            clearBtn.classList.add("d-none");
+
+            // Show all options again
+            const dropdown = filtersDropdowns[filterType];
+            const options = dropdown.querySelectorAll(".filterOption");
+            options.forEach(option => {
+                option.style.display = "";
+            });
+
+            filterInput.focus();
+        });
+    });
+}
+
+// ============================================
+// EVENT LISTENERS - FILTER OPTIONS SELECTION
+// ============================================
+
+/**
+ * Attach listeners to filter options (clicking to select)
+ */
+function attachFiltersOptionsListeners() {
+    Object.entries(filtersDropdowns).forEach(([filterType, dropdown]) => {
+        dropdown.addEventListener("click", async (e) => {
+            if (e.target.closest('.filterOption')) {
+                const listItem = e.target.closest('.filterOption');
+                const filterValue = listItem.textContent.trim();
+
+                // If already selected, do nothing
+                if (tagsSelected[filterType].has(filterValue)) {
+                    return;
+                }
+
+                // Add tag
+                renderFilterTag(filterType, filterValue);
+                tagsSelected[filterType].add(filterValue);
+
+                // Apply filters
+                await applyAllFiltersAndDisplayRecipes(getCurrentSearchTerm());
+                renderAllFiltersDropdownsOptions();
+            }
+        });
+    });
+}
+
+// ============================================
+// EVENT LISTENERS - TAGS REMOVAL
+// ============================================
+
+/**
+ * Attach listener to remove tags
+ */
+function attachTagsRemovalListener() {
+    tagsContainer.addEventListener('click', async (e) => {
+        if (e.target.closest('[data-action="remove-tag"]')) {
+            const button = e.target.closest('[data-action="remove-tag"]');
+            const tagFilterType = button.dataset.filterType;
+            const tagFilterValue = decodeURIComponent(button.dataset.filterValue);
+
+            // Remove tag from selection
+            tagsSelected[tagFilterType].delete(tagFilterValue);
+
+            // Remove from DOM
+            button.closest('.badge').remove();
+
+            // Reapply filters and update options
+            await applyAllFiltersAndDisplayRecipes(getCurrentSearchTerm());
+            renderAllFiltersDropdownsOptions();
+        }
+    });
+}
+
+// ============================================
+// INITIALIZATION
+// ============================================
+
+/**
+ * Initialize the filters manager
+ */
+export async function initFiltersManager() {
+    // Render initial options
+    renderAllFiltersDropdownsOptions();
+
+    // Attach all event listeners
+    attachGlobalSearchFilterListener();
+    attachDropdownsToggleListeners();
     attachFilterInputListeners();
+    attachFiltersOptionsListeners();
     attachTagsRemovalListener();
 }

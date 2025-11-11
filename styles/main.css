@@ -1,125 +1,358 @@
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
 body {
     background-color: #EDEDED;
 }
 
-header.hero-header{
+/* ============================================
+   HEADER & HERO SECTION
+   ============================================ */
+
+header.hero-header {
     margin: 0;
     padding: 0;
 }
+
 .hero {
     position: relative;
     min-height: 650px;
     background: url("../images/hero-header-img.jpg") center/cover no-repeat;
     overflow: hidden;
 }
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
 .hero-title {
     font-family: "Anton", sans-serif;
     font-size: 2.75rem;
     color: #FFD15B;
-}
-.hero-content{
-    position: relative; z-index: 1;
-}
-
-.brand-overlay{
-    position:absolute; z-index: 2;
-    top: .75rem; left: .75rem;
-    display: inline-flex; align-items: center; gap:.5rem;
-    padding: .35rem .6rem;
-    color: #fff; text-decoration: none;
-    font-weight: 900; letter-spacing: .06em;
-    text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(0,0,0,.35);
-    border-radius: .75rem;
-    backdrop-filter: blur(2px);
-}
-.brand-dot{
-    width: .55rem; height: .55rem;
-    border-radius: 50%;
-    background: #ffc107;
-    box-shadow: 0 0 0 2px rgba(0,0,0,.25) inset;
-}
-
-.hero h1{
     font-weight: 800;
     letter-spacing: .5px;
     text-transform: uppercase;
     line-height: 1.15;
 }
 
-.search-wrap .input-group {
+/* Brand Logo */
+.brand-overlay {
+    position: absolute;
+    z-index: 2;
+    top: 2rem;
+    left: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .6rem;
+    text-decoration: none;
+    border-radius: .75rem;
+    backdrop-filter: blur(2px);
+}
+
+.brand-logo {
+    height: 25px;
+    width: auto;
+}
+
+/* ============================================
+   SEARCH BAR (HERO)
+   ============================================ */
+
+.search-wrap {
     width: 75%;
     margin: 0 auto;
 }
 
-.recipe-card .badge-time{ position:absolute; top:.75rem; right:.75rem; }
-.recipe-card img{ height:210px; object-fit:cover; }
-.recipe-card .ingredients{
-    font-size:.85rem; columns:2; column-gap:1.25rem;
-    list-style:none; padding-left:0; margin-bottom:.25rem;
+.search-wrap .search-container {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 2px 11px 0 rgba(0, 0, 0, 0.04);
 }
 
-.recipe-image-block {
-    width: 100%;
-    height: 160px;
+.search-wrap .form-control {
+    border: none;
     background: #fff;
-    border-top-left-radius: 1.25rem;
-    border-top-right-radius: 1.25rem;
-    overflow: hidden;
+    font-size: 1rem;
+    padding: 1.25rem 8rem 1.25rem 2rem;
+    border-radius: 11px;
+    height: 72px;
+}
+
+.search-wrap .form-control:focus {
+    box-shadow: none;
+    background: #fff;
+    outline: none;
+}
+
+.search-wrap .form-control::placeholder {
+    color: #C6C6C6;
+}
+
+.search-wrap .search-icon {
+    position: absolute;
+    right: 10px;
+    top: 16px;
+    height: 40px;
+    width: 40px;
+    background: #1B1B1B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+}
+
+.search-wrap .search-icon .bi-search {
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+/* ============================================
+   CUSTOM DROPDOWNS (FILTERS)
+   ============================================ */
+
+.custom-dropdown {
+    width: 195px;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     position: relative;
+    display: inline-block;
+    margin-right: 1rem;
+}
+
+/* Dropdown Header */
+.custom-dropdown .dropdown-header {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 11px;
+    background: #fff;
+    transition: border-radius 0.2s;
+}
+
+.custom-dropdown .dropdown-header[aria-expanded="true"] {
+    border-radius: 11px 11px 0 0;
+}
+
+.custom-dropdown .dropdown-header .bi-chevron-down {
+    transition: transform 0.2s;
+}
+
+.custom-dropdown .dropdown-header[aria-expanded="true"] .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Body */
+.custom-dropdown .dropdown-body {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 0 0 11px 11px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    max-height: 315px;
+    overflow: hidden;
+}
+
+/* Dropdown Search Input */
+.custom-dropdown .input-group {
+    padding: 0.5rem;
+    border-bottom: none;
+}
+
+.custom-dropdown .form-control {
+    border: 1px solid #C6C6C6;
+    border-radius: 5px;
+    padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.custom-dropdown .form-control:focus {
+    border-color: #1B1B1B;
+    box-shadow: none;
+}
+
+/* Dropdown Options List */
+.custom-dropdown .list-group {
+    max-height: 250px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.custom-dropdown .list-group::-webkit-scrollbar {
+    display: none;
+}
+
+.custom-dropdown .list-group-item {
+    font-size: 0.875rem;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    transition: background 0.15s;
+    color: #000;
+}
+
+.custom-dropdown .list-group-item:hover {
+    background: #FFD15B;
+}
+
+.custom-dropdown .list-group-item.selected {
+    background: #FFD15B;
+    font-weight: 500;
+}
+
+/* Dropdown Clear Button */
+.custom-dropdown .btn-link {
+    color: #000;
+    text-decoration: none;
+}
+
+.custom-dropdown .btn-link:hover {
+    color: #000;
+}
+
+/* ============================================
+   FILTER TAGS
+   ============================================ */
+
+#activeTags .text-bg-secondary {
+    background-color: #FFD15B !important;
+    color: #7A7A7A !important;
+    height: 53px;
+    width: 200px;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+.small-close-btn {
+    width: 16px;
+    height: 16px;
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.checkerboard {
+/* ============================================
+   RECIPE CARDS
+   ============================================ */
+
+.recipe-card {
+    border-radius: 21px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 34px 30px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 40px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Image */
+.recipe-card .card-img-top {
+    height: 253px;
     width: 100%;
-    height: 100%;
-    background: repeating-linear-gradient(
-            90deg, #000 0 33%, #fff 33% 66%, #000 66% 100%
-    ),
-    repeating-linear-gradient(
-            180deg, #000 0 33%, #fff 33% 66%, #000 66% 100%
-    );
-    background-blend-mode: difference;
-    min-height: 160px;
+    object-fit: cover;
 }
 
-.badge-time {
+.recipe-card .badge-time {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    border-radius: 1rem;
-    font-size: .95rem;
-    padding: 0.3em 1.1em;
-    background-color:#FFD15B;
+    top: 1.375rem;
+    right: 1.375rem;
+    background-color: #FFD15B;
+    color: #1B1B1B;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    padding: 0.313rem 0.938rem;
 }
 
-.card-title {
+/* Card Body */
+.recipe-card .card-body {
+    padding: 2rem 1.563rem;
+}
+
+.recipe-card .card-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #000;
+    margin-bottom: 1.813rem;
+}
+
+.recipe-card .section-label {
+    font-size: 0.75rem;
     font-weight: 700;
-    font-size: 1.3rem;
+    letter-spacing: 0.065em;
+    color: #7A7A7A;
+    text-transform: uppercase;
+    margin-bottom: 0.938rem;
 }
 
-.section-label {
-    letter-spacing: .05em;
+/* Card Description */
+.recipe-card .card-text {
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: #1B1B1B;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
 }
 
-.ingredients {
-    font-size: .98rem;
-    columns: 2;
-    column-gap: 2rem;
+/* Card Ingredients Section */
+.recipe-card .ingredients-section {
+    margin-bottom: 0;
+}
+
+.recipe-card .ingredients-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.313rem 1.25rem;
     list-style: none;
-    padding-left: 0;
-    margin-bottom: .5rem;
+    padding: 0;
+    margin: 0;
 }
 
-.ingredients li {
-    margin-bottom: .2em;
+.recipe-card .ingredient-item {
+    font-size: 0.875rem;
+    line-height: 1.2;
 }
 
-.ingredients .muted {
-    color: #868e96;
+.recipe-card .ingredient-name {
+    display: block;
+    color: #1B1B1B;
+    font-weight: 500;
+    margin-bottom: 0.313rem;
 }
+
+.recipe-card .ingredient-quantity {
+    display: block;
+    color: #7A7A7A;
+    font-weight: 400;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
 
 .input-group {
     width: auto;
@@ -139,37 +372,3 @@ header.hero-header{
     color: #7A7A7A;
     border: none;
 }
-
-.dropdown-menu {
-    min-width: 195px;
-    max-height: 315px;
-}
-
-.list-group-flush {
-    max-height: 250px;
-    overflow-y: scroll;
-    scrollbar-width: none;
-}
-
-#activeTags .text-bg-secondary {
-    background-color: #FFD15B !important;
-    color: #7A7A7A !important;
-    height: 53px;
-    width: 141px;
-    justify-content: space-between;
-    padding:15px;
-}
-
-.small-close-btn {
-    width: 16px;
-    height: 16px;
-    background-color: black;
-    color: white;
-    border-radius: 50%;
-    font-size: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-

@@ -1,18 +1,18 @@
 export function getRecipesElements(recipes, elementType) {
     let elements = null;
     if (elementType === 'ingredients') {
-        elements = new Set(recipes.flatMap(recipe => recipe.ingredients.map(ing => ing.ingredient.toLowerCase())));
+        elements = new Set(recipes.flatMap(recipe => recipe.ingredients.map(ing => ing.ingredient.charAt(0).toUpperCase() + ing.ingredient.slice(1))));
     } else if (elementType === 'appliances') {
-        elements = new Set(recipes.map(recipe => recipe.appliance.toLowerCase()));
+        elements = new Set(recipes.map(recipe => recipe.appliance.charAt(0).toUpperCase() + recipe.appliance.slice(1)));
     } else if (elementType === 'ustensils') {
-        elements = new Set(recipes.flatMap(recipe => recipe.ustensils.map(ust => ust.toLowerCase())));
+        elements = new Set(recipes.flatMap(recipe => recipe.ustensils.map(ust => ust.charAt(0).toUpperCase() + ust.slice(1))));
     }
 
     return elements;
 }
 
 // Filter recipes based on selected tags
-export function filterRecipes(recipes, filters) {
+export function filterRecipesByTags(recipes, filters) {
     return recipes.filter(recipe => {
         // Check ingredients
         const ingredientsMatch = [...filters.ingredients].every(filterIngredient =>
