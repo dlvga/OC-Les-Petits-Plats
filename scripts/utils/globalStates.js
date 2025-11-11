@@ -1,23 +1,30 @@
 import {getRecipesElements} from "../services/recipesFilterService.js";
-import {getData} from "../services/dataService.js";
 
-let recipesList = await getData();
+let allRecipes = [];
+let filteredRecipes = [];
 let currentSearchTerm = '';
 
-// Recipes
-export const getRecipesList = () => recipesList;
-export const setRecipesList = (recipes) => { recipesList = recipes; };
+export const initializeRecipesStore = (recipes) => {
+    allRecipes = recipes;
+    filteredRecipes = recipes;
+};
+
+export const getAllRecipes = () => allRecipes;
+
+// Filtered recipes exposed to the UI
+export const getFilteredRecipes = () => filteredRecipes;
+export const setFilteredRecipes = (recipes) => { filteredRecipes = recipes; };
 
 // Search term
 export const getCurrentSearchTerm = () => currentSearchTerm;
 export const setCurrentSearchTerm = (value) => { currentSearchTerm = value; };
 
 // Ingredients
-export const getIngredientsList = () => Array.from(getRecipesElements(getRecipesList(), 'ingredients'));
+export const getIngredientsList = () => Array.from(getRecipesElements(getFilteredRecipes(), 'ingredients'));
 
 // Appliances & Ustensils
-export const getAppliancesList = () => Array.from(getRecipesElements(getRecipesList(), 'appliances'));
-export const getUstensilsList = () => Array.from(getRecipesElements(getRecipesList(), 'ustensils'));
+export const getAppliancesList = () => Array.from(getRecipesElements(getFilteredRecipes(), 'appliances'));
+export const getUstensilsList = () => Array.from(getRecipesElements(getFilteredRecipes(), 'ustensils'));
 
 // Tags selected
 export const tagsSelected = {
