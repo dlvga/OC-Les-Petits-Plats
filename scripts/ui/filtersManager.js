@@ -1,15 +1,16 @@
 import {
-    getAppliancesList, getCurrentSearchTerm,
+    getAllRecipes,
+    getAppliancesList,
+    getCurrentSearchTerm,
     getIngredientsList,
     getUstensilsList,
     setCurrentSearchTerm,
-    setRecipesList,
+    setFilteredRecipes,
     tagsSelected
 } from "../utils/globalStates.js";
 import {filterRecipesByTags, searchRecipesWithFilter} from "../services/recipesFilterService.js";
 import {displayRecipes} from "./displayRecipes.js";
 import {recipesGrid} from "../index.js";
-import {getData} from "../services/dataService.js";
 
 // ============================================
 // DOM ELEMENTS
@@ -38,7 +39,7 @@ const filtersDropdowns = {
  * Apply all active filters and display the filtered recipes
  */
 export async function applyAllFiltersAndDisplayRecipes(searchTerm = '', selectedTags = tagsSelected) {
-    let recipes = await getData();
+    let recipes = getAllRecipes();
 
     if (searchTerm && searchTerm.length > 2) {
         recipes = searchRecipesWithFilter(searchTerm, recipes);
@@ -46,7 +47,7 @@ export async function applyAllFiltersAndDisplayRecipes(searchTerm = '', selected
 
     recipes = filterRecipesByTags(recipes, selectedTags);
 
-    setRecipesList(recipes);
+    setFilteredRecipes(recipes);
     displayRecipes(recipes, recipesGrid, searchTerm);
     return recipes;
 }

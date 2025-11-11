@@ -41,27 +41,6 @@ function sanitizeInput(input) {
     return input.replace(/[<>&"'`]/g, "");
 }
 
-export function searchRecipesWithForLoop(keyword, recipesList) {
-    const safeValue = sanitizeInput(keyword).toLowerCase();
-    const resultsArray = [];
-
-    for (const recipe of recipesList) {
-        const inTitleOrDescription =
-            recipe.name.toLowerCase().includes(safeValue) ||
-            recipe.description.toLowerCase().includes(safeValue);
-
-        const inIngredients = recipe.ingredients.some(ingredient =>
-            ingredient.ingredient.toLowerCase().includes(safeValue)
-        );
-
-        if (inTitleOrDescription || inIngredients) {
-            resultsArray.push(recipe);
-        }
-    }
-
-    return resultsArray;
-}
-
 export const searchRecipesWithFilter = (keyword, recipesList) => {
     const safeValue = sanitizeInput(keyword).toLowerCase();
 
