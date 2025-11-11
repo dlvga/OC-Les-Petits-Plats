@@ -61,19 +61,3 @@ export function searchRecipesWithForLoop(keyword, recipesList) {
 
     return resultsArray;
 }
-
-export const searchRecipesWithFilter = (keyword, recipesList) => {
-    const safeValue = sanitizeInput(keyword).toLowerCase();
-
-    return recipesList.filter(recipe => {
-        const inTitleOrDescription =
-            recipe.name.toLowerCase().includes(safeValue) ||
-            recipe.description.toLowerCase().includes(safeValue);
-
-        const inIngredients = recipe.ingredients.some(ingredient =>
-            ingredient.ingredient.toLowerCase().includes(safeValue)
-        );
-
-        return inTitleOrDescription || inIngredients;
-    });
-}

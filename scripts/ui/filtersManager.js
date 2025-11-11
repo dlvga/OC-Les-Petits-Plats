@@ -8,7 +8,10 @@ import {
     setFilteredRecipes,
     tagsSelected
 } from "../utils/globalStates.js";
-import {filterRecipesByTags, searchRecipesWithFilter} from "../services/recipesFilterService.js";
+import {
+    filterRecipesByTags,
+    searchRecipesWithForLoop
+} from "../services/recipesFilterService.js";
 import {displayRecipes} from "./displayRecipes.js";
 import {recipesGrid} from "../index.js";
 
@@ -42,7 +45,7 @@ export async function applyAllFiltersAndDisplayRecipes(searchTerm = '', selected
     let recipes = getAllRecipes();
 
     if (searchTerm && searchTerm.length > 2) {
-        recipes = searchRecipesWithFilter(searchTerm, recipes);
+        recipes = searchRecipesWithForLoop(searchTerm, recipes);
     }
 
     recipes = filterRecipesByTags(recipes, selectedTags);
